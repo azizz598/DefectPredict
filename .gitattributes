@@ -1,0 +1,8 @@
+# Fins de ligne LF partout, y compris sous Windows.
+# DVC 3 calcule le hash des dépendances (src/*.py, params.yaml...) octet par octet :
+# une conversion CRLF au checkout ferait croire à DVC que le code a changé.
+* text=auto eol=lf
+
+# Fichiers binaires
+*.png binary
+*.zip binary
