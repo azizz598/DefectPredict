@@ -89,7 +89,7 @@ def main() -> None:
         "max_pct_gap_train_vs_test": round(max_gap, 2),
     }
     REPORT.parent.mkdir(exist_ok=True)
-    REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     print(f"Train : {len(X_train)} lignes | Test : {len(X_test)} lignes | {len(features)} variables")
     print(f"{'Classe':<13}{'Total':>7}{'Train':>8}{'Test':>7}{'%Train':>9}{'%Test':>8}")

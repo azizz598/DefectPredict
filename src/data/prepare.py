@@ -47,7 +47,8 @@ def roundtrip_check(raw: pd.DataFrame, prepared: pd.DataFrame, class_columns: li
 
 def write_json(path: Path, obj: dict) -> None:
     path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
+    # newline="\n" : fichiers identiques octet par octet sous Windows et Linux (hash DVC stables)
+    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
 def main() -> None:

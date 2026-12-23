@@ -125,10 +125,10 @@ def main() -> None:
     desc = X.describe().T
     desc["skewness"] = X.skew()
     desc["n_unique"] = X.nunique()
-    desc.round(4).to_csv(REPORTS / "descriptive_stats.csv")
+    desc.round(4).to_csv(REPORTS / "descriptive_stats.csv", lineterminator="\n")
 
     out = outliers_iqr(X)
-    out.round(4).to_csv(REPORTS / "outliers_iqr.csv")
+    out.round(4).to_csv(REPORTS / "outliers_iqr.csv", lineterminator="\n")
 
     corr = X.corr()
     pairs = (corr.where(np.triu(np.ones(corr.shape, dtype=bool), k=1)).stack()
@@ -172,7 +172,8 @@ def main() -> None:
         "strong_correlations_abs_ge_0_9": strong.round(4).to_dict(orient="records"),
         "highly_skewed_features_abs_gt_2": X.skew()[X.skew().abs() > 2].round(3).sort_values(ascending=False).to_dict(),
     }
-    (REPORTS / "eda_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    (REPORTS / "eda_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
+                                              encoding="utf-8", newline="\n")
 
     plot_all(df, feats, fault_type)
 

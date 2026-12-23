@@ -93,7 +93,7 @@ def main() -> int:
     report = {"passed": not failed, "n_checks": len(checks), "n_failed": len(failed),
               "failed": failed, "checks": checks}
     REPORT.parent.mkdir(exist_ok=True)
-    REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     for c in checks:
         print(f"[{'OK' if c['passed'] else 'KO'}] {c['check']}")

@@ -80,7 +80,7 @@ def download(force: bool = False) -> None:
     # Manifeste déterministe (pas d'horodatage) -> même contenu à chaque exécution
     manifest = {"source": url, "files": {n: {"bytes": (RAW_DIR / n).stat().st_size, "sha256": h}
                                          for n, h in sorted(hashes.items())}}
-    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"[OK  ] {MANIFEST.relative_to(ROOT).as_posix()}")
 
 
