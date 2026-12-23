@@ -1,0 +1,135 @@
+{
+  "params": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratify": true
+  },
+  "input": "data/processed/dataset.csv",
+  "n_total": 1941,
+  "n_train": 1552,
+  "n_test": 389,
+  "n_features": 27,
+  "features": [
+    "X_Minimum",
+    "X_Maximum",
+    "Y_Minimum",
+    "Y_Maximum",
+    "Pixels_Areas",
+    "X_Perimeter",
+    "Y_Perimeter",
+    "Sum_of_Luminosity",
+    "Minimum_of_Luminosity",
+    "Maximum_of_Luminosity",
+    "Length_of_Conveyer",
+    "TypeOfSteel_A300",
+    "TypeOfSteel_A400",
+    "Steel_Plate_Thickness",
+    "Edges_Index",
+    "Empty_Index",
+    "Square_Index",
+    "Outside_X_Index",
+    "Edges_X_Index",
+    "Edges_Y_Index",
+    "Outside_Global_Index",
+    "LogOfAreas",
+    "Log_X_Index",
+    "Log_Y_Index",
+    "Orientation_Index",
+    "Luminosity_Index",
+    "SigmoidOfAreas"
+  ],
+  "target": "Fault_Type",
+  "class_distribution": {
+    "all": {
+      "Pastry": {
+        "n": 158,
+        "pct": 8.14
+      },
+      "Z_Scratch": {
+        "n": 190,
+        "pct": 9.79
+      },
+      "K_Scatch": {
+        "n": 391,
+        "pct": 20.14
+      },
+      "Stains": {
+        "n": 72,
+        "pct": 3.71
+      },
+      "Dirtiness": {
+        "n": 55,
+        "pct": 2.83
+      },
+      "Bumps": {
+        "n": 402,
+        "pct": 20.71
+      },
+      "Other_Faults": {
+        "n": 673,
+        "pct": 34.67
+      }
+    },
+    "train": {
+      "Pastry": {
+        "n": 126,
+        "pct": 8.12
+      },
+      "Z_Scratch": {
+        "n": 152,
+        "pct": 9.79
+      },
+      "K_Scatch": {
+        "n": 313,
+        "pct": 20.17
+      },
+      "Stains": {
+        "n": 58,
+        "pct": 3.74
+      },
+      "Dirtiness": {
+        "n": 44,
+        "pct": 2.84
+      },
+      "Bumps": {
+        "n": 321,
+        "pct": 20.68
+      },
+      "Other_Faults": {
+        "n": 538,
+        "pct": 34.66
+      }
+    },
+    "test": {
+      "Pastry": {
+        "n": 32,
+        "pct": 8.23
+      },
+      "Z_Scratch": {
+        "n": 38,
+        "pct": 9.77
+      },
+      "K_Scatch": {
+        "n": 78,
+        "pct": 20.05
+      },
+      "Stains": {
+        "n": 14,
+        "pct": 3.6
+      },
+      "Dirtiness": {
+        "n": 11,
+        "pct": 2.83
+      },
+      "Bumps": {
+        "n": 81,
+        "pct": 20.82
+      },
+      "Other_Faults": {
+        "n": 135,
+        "pct": 34.7
+      }
+    }
+  },
+  "max_pct_gap_train_vs_test": 0.14
+}

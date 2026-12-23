@@ -1,0 +1,24 @@
+# DefectPredict - Data & Pipeline (Python 3.11)
+# --- Données & analyse ---
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.13.1
+# --- Visualisation ---
+matplotlib==3.9.2
+seaborn==0.13.2
+# --- Préparation (Pipeline, ColumnTransformer, train_test_split) ---
+scikit-learn==1.5.2
+# --- Versionnement des données ---
+dvc==3.55.2
+# pathspec >= 1.0 casse dvc 3.55 (ImportError '_DIR_MARK') -> version figée
+pathspec==0.12.1
+# --- Utilitaires ---
+pyyaml==6.0.2
+python-dotenv==1.0.1
+requests==2.32.3
+# --- Notebooks ---
+jupyter==1.1.1
+ipykernel==6.29.5
+nbconvert==7.16.4
+# --- Tests ---
+pytest==8.3.3

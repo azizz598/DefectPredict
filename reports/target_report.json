@@ -1,0 +1,39 @@
+{
+  "n_rows_in": 1941,
+  "n_rows_out": 1941,
+  "n_rows_with_0_label": 0,
+  "n_rows_with_2plus_labels": 0,
+  "rows_with_0_label": [],
+  "rows_with_2plus_labels": [],
+  "dropped_rows": [],
+  "class_counts": {
+    "Pastry": 158,
+    "Z_Scratch": 190,
+    "K_Scatch": 391,
+    "Stains": 72,
+    "Dirtiness": 55,
+    "Bumps": 402,
+    "Other_Faults": 673
+  },
+  "target_name": "Fault_Type",
+  "ambiguous_policy": "error",
+  "class_order": [
+    "Pastry",
+    "Z_Scratch",
+    "K_Scatch",
+    "Stains",
+    "Dirtiness",
+    "Bumps",
+    "Other_Faults"
+  ],
+  "class_pct": {
+    "Pastry": 8.14,
+    "Z_Scratch": 9.79,
+    "K_Scatch": 20.14,
+    "Stains": 3.71,
+    "Dirtiness": 2.83,
+    "Bumps": 20.71,
+    "Other_Faults": 34.67
+  },
+  "roundtrip_mismatches": 0
+}

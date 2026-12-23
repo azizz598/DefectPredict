@@ -1,0 +1,77 @@
+# Pipeline de données DefectPredict (responsable : Aziz Jlassi)
+# Exécution : dvc repro      Graphe : dvc dag      État : dvc status
+#
+# deps   : si un de ces fichiers change, le stage est relancé
+# params : clés de params.yaml surveillées (un changement relance le stage)
+# outs   : fichiers produits, suivis par DVC (hash dans dvc.lock, contenu hors de Git)
+# metrics / cache: false : petits rapports JSON versionnés directement dans Git
+
+stages:
+  download:
+    cmd: python src/data/download.py
+    deps:
+      - src/data/download.py
+    params:
+      - download
+    outs:
+      - data/raw/steel_plates_faults.zip
+      - data/raw/Faults.NNA
+      - data/raw/Faults27x7_var
+      - data/raw/manifest.json
+
+  validate:
+    cmd: python src/data/validate.py
+    deps:
+      - src/data/validate.py
+      - src/data/load_raw.py
+      - src/data/schema.py
+      - data/raw/steel_plates_faults.zip
+      - data/raw/Faults.NNA
+      - data/raw/Faults27x7_var
+    params:
+      - download.sha256
+      - validation
+      - target.class_columns
+    metrics:
+      - reports/validation_report.json:
+          cache: false
+
+  prepare:
+    cmd: python src/data/prepare.py
+    deps:
+      - src/data/prepare.py
+      - src/data/target.py
+      - src/data/clean.py
+      - src/data/schema.py
+      - src/data/load_raw.py
+      - data/raw/Faults.NNA
+      - data/raw/Faults27x7_var
+      - reports/validation_report.json   # impose l'ordre : préparation seulement après validation
+    params:
+      - target
+      - cleaning
+    outs:
+      - data/processed/dataset.csv
+      - reports/target_report.json:
+          cache: false
+      - reports/preparation_report.json:
+          cache: false
+
+  split:
+    cmd: python src/data/split.py
+    deps:
+      - src/data/split.py
+      - data/processed/dataset.csv
+    params:
+      - split
+      - target.name
+      - target.class_columns
+    outs:
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+      - data/processed/split_index.csv
+    metrics:
+      - reports/split_report.json:
+          cache: false

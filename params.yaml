@@ -1,0 +1,51 @@
+# Paramètres du pipeline de données DefectPredict.
+# Toute modification ici est détectée par DVC (étape 6) et relance les étapes concernées.
+
+download:
+  url: https://archive.ics.uci.edu/static/public/198/steel+plates+faults.zip
+  # Empreintes SHA-256 de référence (téléchargement du 2026-12-20).
+  # Si UCI modifie le fichier, le pipeline s'arrête au lieu d'utiliser des données différentes.
+  sha256:
+    steel_plates_faults.zip: cb8eb9859198b63f053e443513036b401746fa517ef58bd17c846c6741c93919
+    Faults.NNA: 08994f5b0185a8e6cc22afe9910fd36834990fb1ca30852ed79012a832fbff55
+    Faults27x7_var: 887dbfa140b48877b706865ef277550dc0203699243c600e24bfe8b090a9a953
+
+validation:
+  expected_rows: 1941
+  expected_columns: 34
+
+target:
+  name: Fault_Type
+  # Colonnes binaires d'origine, dans l'ordre du fichier UCI (orthographe officielle "K_Scatch").
+  class_columns: [Pastry, Z_Scratch, K_Scatch, Stains, Dirtiness, Bumps, Other_Faults]
+  # Que faire d'une ligne avec 0 ou plusieurs labels :
+  #   error -> arrêter le pipeline (aucune donnée modifiée en silence)
+  #   drop  -> retirer la ligne ET la journaliser dans le rapport
+  ambiguous_policy: error
+
+cleaning:
+  # Doublons exacts (mêmes 27 variables + même Fault_Type) : drop_exact | keep
+  duplicates: drop_exact
+  # Mêmes 27 variables mais Fault_Type différent : error | drop (jamais d'arbitrage automatique)
+  conflicting_duplicates: error
+  # Valeurs manquantes dans les variables : keep (imputées plus tard par le préprocesseur,
+  # appris sur le train uniquement) | error
+  missing_features: keep
+  # Violation d'une règle physique du schéma (src/data/schema.py) : error | drop
+  rule_violations: error
+  # Valeurs aberrantes statistiques (IQR) : keep = mesurées et documentées, jamais modifiées
+  outliers: keep
+  # Variables à retirer du dataset (vide = toutes conservées ; décision à prendre avec Hadil)
+  drop_features: []
+
+preprocessing:
+  # Recette du préprocesseur scikit-learn (src/data/preprocessing.py), APPRIS SUR LE TRAIN UNIQUEMENT
+  impute_strategy: median
+  # Variables de taille très asymétriques (skewness > 7) -> log1p avant standardisation
+  log_features: [Pixels_Areas, X_Perimeter, Y_Perimeter, Sum_of_Luminosity]
+  scale: true
+
+split:
+  test_size: 0.2       # 80 % train / 20 % test
+  random_state: 42     # graine fixe -> même découpage à chaque exécution
+  stratify: true       # conserve la proportion de chaque Fault_Type dans train et test

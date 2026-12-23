@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "n_checks": 15,
+  "n_failed": 0,
+  "failed": [],
+  "checks": [
+    {
+      "check": "file_exists:steel_plates_faults.zip",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "sha256:steel_plates_faults.zip",
+      "passed": true,
+      "detail": "cb8eb9859198b63f053e443513036b401746fa517ef58bd17c846c6741c93919"
+    },
+    {
+      "check": "file_exists:Faults.NNA",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "sha256:Faults.NNA",
+      "passed": true,
+      "detail": "08994f5b0185a8e6cc22afe9910fd36834990fb1ca30852ed79012a832fbff55"
+    },
+    {
+      "check": "file_exists:Faults27x7_var",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "sha256:Faults27x7_var",
+      "passed": true,
+      "detail": "887dbfa140b48877b706865ef277550dc0203699243c600e24bfe8b090a9a953"
+    },
+    {
+      "check": "column_count",
+      "passed": true,
+      "detail": 34
+    },
+    {
+      "check": "column_names_match_schema",
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "check": "row_count",
+      "passed": true,
+      "detail": 1941
+    },
+    {
+      "check": "fields_per_line",
+      "passed": true,
+      "detail": {
+        "bad_line_indexes": []
+      }
+    },
+    {
+      "check": "all_columns_numeric",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "no_missing_values",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "check": "class_columns_binary",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "check": "exactly_one_label_per_row",
+      "passed": true,
+      "detail": {
+        "rows_0_label": 0,
+        "rows_2plus_labels": 0
+      }
+    },
+    {
+      "check": "schema_rules",
+      "passed": true,
+      "detail": {}
+    }
+  ]
+}

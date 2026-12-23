@@ -1,0 +1,22 @@
+# Environnement
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets (token DagsHub) - ne JAMAIS versionner
+.env
+
+# Données : suivies par DVC, pas par Git
+/data/raw/*
+/data/processed/*
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+
+# MLflow en local (partie ML) : runs et artefacts hors de Git
+mlruns/
+mlartifacts/
+
+# Divers
+.pytest_cache/
+.DS_Store

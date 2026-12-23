@@ -1,0 +1,209 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: python src/data/download.py
+    deps:
+    - path: src/data/download.py
+      hash: md5
+      md5: 0cca3d30a23d0a536fa3a56b6aca83bb
+      size: 3390
+    params:
+      params.yaml:
+        download:
+          url: 
+            https://archive.ics.uci.edu/static/public/198/steel+plates+faults.zip
+          sha256:
+            steel_plates_faults.zip: 
+              cb8eb9859198b63f053e443513036b401746fa517ef58bd17c846c6741c93919
+            Faults.NNA: 
+              08994f5b0185a8e6cc22afe9910fd36834990fb1ca30852ed79012a832fbff55
+            Faults27x7_var: 
+              887dbfa140b48877b706865ef277550dc0203699243c600e24bfe8b090a9a953
+    outs:
+    - path: data/raw/Faults.NNA
+      hash: md5
+      md5: c15a675117d34fdf312cd7bc09a17fdd
+      size: 299482
+    - path: data/raw/Faults27x7_var
+      hash: md5
+      md5: e9a0cbd0a273acf7981df02b977f5bdd
+      size: 497
+    - path: data/raw/manifest.json
+      hash: md5
+      md5: b2259788a22012070a74ee5afa8736ab
+      size: 535
+    - path: data/raw/steel_plates_faults.zip
+      hash: md5
+      md5: e20b39c8c9449e790fd6175dad00d054
+      size: 100890
+  validate:
+    cmd: python src/data/validate.py
+    deps:
+    - path: data/raw/Faults.NNA
+      hash: md5
+      md5: c15a675117d34fdf312cd7bc09a17fdd
+      size: 299482
+    - path: data/raw/Faults27x7_var
+      hash: md5
+      md5: e9a0cbd0a273acf7981df02b977f5bdd
+      size: 497
+    - path: data/raw/steel_plates_faults.zip
+      hash: md5
+      md5: e20b39c8c9449e790fd6175dad00d054
+      size: 100890
+    - path: src/data/load_raw.py
+      hash: md5
+      md5: 5551b05e7409395fd603f38333b31ce6
+      size: 1388
+    - path: src/data/schema.py
+      hash: md5
+      md5: 460362b96c2fdd20c6bc7c24a604a488
+      size: 3840
+    - path: src/data/validate.py
+      hash: md5
+      md5: 27b002e2d0d14b8557a2bdc91a0d39d5
+      size: 4214
+    params:
+      params.yaml:
+        download.sha256:
+          steel_plates_faults.zip: 
+            cb8eb9859198b63f053e443513036b401746fa517ef58bd17c846c6741c93919
+          Faults.NNA: 
+            08994f5b0185a8e6cc22afe9910fd36834990fb1ca30852ed79012a832fbff55
+          Faults27x7_var: 
+            887dbfa140b48877b706865ef277550dc0203699243c600e24bfe8b090a9a953
+        target.class_columns:
+        - Pastry
+        - Z_Scratch
+        - K_Scatch
+        - Stains
+        - Dirtiness
+        - Bumps
+        - Other_Faults
+        validation:
+          expected_rows: 1941
+          expected_columns: 34
+    outs:
+    - path: reports/validation_report.json
+      hash: md5
+      md5: 839f5f652d0665e423a81a139f206a61
+      size: 1933
+  prepare:
+    cmd: python src/data/prepare.py
+    deps:
+    - path: data/raw/Faults.NNA
+      hash: md5
+      md5: c15a675117d34fdf312cd7bc09a17fdd
+      size: 299482
+    - path: data/raw/Faults27x7_var
+      hash: md5
+      md5: e9a0cbd0a273acf7981df02b977f5bdd
+      size: 497
+    - path: reports/validation_report.json
+      hash: md5
+      md5: 839f5f652d0665e423a81a139f206a61
+      size: 1933
+    - path: src/data/clean.py
+      hash: md5
+      md5: ee1bac64ed9689aa71733e99b93e42a0
+      size: 4989
+    - path: src/data/load_raw.py
+      hash: md5
+      md5: 5551b05e7409395fd603f38333b31ce6
+      size: 1388
+    - path: src/data/prepare.py
+      hash: md5
+      md5: 4918b1de6add7e4ab7318fe3b53bfbf6
+      size: 5378
+    - path: src/data/schema.py
+      hash: md5
+      md5: 460362b96c2fdd20c6bc7c24a604a488
+      size: 3840
+    - path: src/data/target.py
+      hash: md5
+      md5: 5f29a35ec5ecc1e9a176d40bb1aca336
+      size: 4114
+    params:
+      params.yaml:
+        cleaning:
+          duplicates: drop_exact
+          conflicting_duplicates: error
+          missing_features: keep
+          rule_violations: error
+          outliers: keep
+          drop_features: []
+        target:
+          name: Fault_Type
+          class_columns:
+          - Pastry
+          - Z_Scratch
+          - K_Scatch
+          - Stains
+          - Dirtiness
+          - Bumps
+          - Other_Faults
+          ambiguous_policy: error
+    outs:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: 4f58120926b33c448b756d1c670af249
+      size: 296901
+    - path: reports/preparation_report.json
+      hash: md5
+      md5: 26236885faeb03def48d66a0542a0ed0
+      size: 7460
+    - path: reports/target_report.json
+      hash: md5
+      md5: 7d931d8262033a0b08a03bf22f861abb
+      size: 795
+  split:
+    cmd: python src/data/split.py
+    deps:
+    - path: data/processed/dataset.csv
+      hash: md5
+      md5: 4f58120926b33c448b756d1c670af249
+      size: 296901
+    - path: src/data/split.py
+      hash: md5
+      md5: d58b452543809f2f94652b532e3b1fc9
+      size: 4452
+    params:
+      params.yaml:
+        split:
+          test_size: 0.2
+          random_state: 42
+          stratify: true
+        target.class_columns:
+        - Pastry
+        - Z_Scratch
+        - K_Scatch
+        - Stains
+        - Dirtiness
+        - Bumps
+        - Other_Faults
+        target.name: Fault_Type
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: bbe62c63576766d9fda97a38ab0d28cc
+      size: 56013
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: a80cf27b2551e32d7f801e997cd821dc
+      size: 222538
+    - path: data/processed/split_index.csv
+      hash: md5
+      md5: ede2269f08bb03cd34c532e38f89b6bb
+      size: 19863
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 8a93c1a2a25c8776fb615c9003707950
+      size: 3766
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 9d5b4d2125668b48ab3a4ad7c9235274
+      size: 14996
+    - path: reports/split_report.json
+      hash: md5
+      md5: fdcac8c8eb3125a0241fa0e0de021e75
+      size: 2502

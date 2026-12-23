@@ -1,0 +1,328 @@
+{
+  "params": {
+    "duplicates": "drop_exact",
+    "conflicting_duplicates": "error",
+    "missing_features": "keep",
+    "rule_violations": "error",
+    "outliers": "keep",
+    "drop_features": []
+  },
+  "rows": {
+    "after_target": 1941,
+    "final": 1941,
+    "removed": 0
+  },
+  "steps": {
+    "types": {
+      "changed": {}
+    },
+    "missing": {
+      "total": 0,
+      "per_column": {},
+      "rows_missing_target_dropped": 0
+    },
+    "duplicates": {
+      "exact_duplicates": 0,
+      "conflicting_groups": 0,
+      "dropped_exact": 0,
+      "dropped_conflicting": 0
+    },
+    "rule_violations": {
+      "n_rules": 47,
+      "violations": {},
+      "dropped_rows": 0
+    },
+    "outliers": {
+      "rule": "IQR x 1.5",
+      "action": "kept",
+      "rows_with_any_outlier": 824,
+      "per_feature": {
+        "Sum_of_Luminosity": 399,
+        "Pixels_Areas": 395,
+        "Outside_X_Index": 370,
+        "X_Perimeter": 352,
+        "Steel_Plate_Thickness": 240,
+        "Y_Perimeter": 179,
+        "Maximum_of_Luminosity": 146,
+        "Luminosity_Index": 134,
+        "Y_Maximum": 81,
+        "Y_Minimum": 81,
+        "Log_X_Index": 34,
+        "Minimum_of_Luminosity": 20,
+        "Empty_Index": 20,
+        "LogOfAreas": 6,
+        "Log_Y_Index": 4
+      }
+    },
+    "drop_features": {
+      "dropped": []
+    }
+  },
+  "output": {
+    "file": "data/processed/dataset.csv",
+    "shape": [
+      1941,
+      28
+    ],
+    "features": [
+      "X_Minimum",
+      "X_Maximum",
+      "Y_Minimum",
+      "Y_Maximum",
+      "Pixels_Areas",
+      "X_Perimeter",
+      "Y_Perimeter",
+      "Sum_of_Luminosity",
+      "Minimum_of_Luminosity",
+      "Maximum_of_Luminosity",
+      "Length_of_Conveyer",
+      "TypeOfSteel_A300",
+      "TypeOfSteel_A400",
+      "Steel_Plate_Thickness",
+      "Edges_Index",
+      "Empty_Index",
+      "Square_Index",
+      "Outside_X_Index",
+      "Edges_X_Index",
+      "Edges_Y_Index",
+      "Outside_Global_Index",
+      "LogOfAreas",
+      "Log_X_Index",
+      "Log_Y_Index",
+      "Orientation_Index",
+      "Luminosity_Index",
+      "SigmoidOfAreas"
+    ],
+    "target": "Fault_Type",
+    "dtypes": {
+      "X_Minimum": "int64",
+      "X_Maximum": "int64",
+      "Y_Minimum": "int64",
+      "Y_Maximum": "int64",
+      "Pixels_Areas": "int64",
+      "X_Perimeter": "int64",
+      "Y_Perimeter": "int64",
+      "Sum_of_Luminosity": "int64",
+      "Minimum_of_Luminosity": "int64",
+      "Maximum_of_Luminosity": "int64",
+      "Length_of_Conveyer": "int64",
+      "TypeOfSteel_A300": "int64",
+      "TypeOfSteel_A400": "int64",
+      "Steel_Plate_Thickness": "int64",
+      "Edges_Index": "float64",
+      "Empty_Index": "float64",
+      "Square_Index": "float64",
+      "Outside_X_Index": "float64",
+      "Edges_X_Index": "float64",
+      "Edges_Y_Index": "float64",
+      "Outside_Global_Index": "float64",
+      "LogOfAreas": "float64",
+      "Log_X_Index": "float64",
+      "Log_Y_Index": "float64",
+      "Orientation_Index": "float64",
+      "Luminosity_Index": "float64",
+      "SigmoidOfAreas": "float64",
+      "Fault_Type": "category"
+    },
+    "class_counts": {
+      "Pastry": 158,
+      "Z_Scratch": 190,
+      "K_Scatch": 391,
+      "Stains": 72,
+      "Dirtiness": 55,
+      "Bumps": 402,
+      "Other_Faults": 673
+    }
+  },
+  "distribution": {
+    "X_Minimum": {
+      "mean": 571.136012,
+      "std": 520.690671,
+      "min": 0.0,
+      "max": 1705.0,
+      "skew": 0.5009
+    },
+    "X_Maximum": {
+      "mean": 617.964451,
+      "std": 497.62741,
+      "min": 4.0,
+      "max": 1713.0,
+      "skew": 0.5242
+    },
+    "Y_Minimum": {
+      "mean": 1650684.868109,
+      "std": 1774578.414728,
+      "min": 6712.0,
+      "max": 12987661.0,
+      "skew": 2.8112
+    },
+    "Y_Maximum": {
+      "mean": 1650738.705307,
+      "std": 1774590.089,
+      "min": 6724.0,
+      "max": 12987692.0,
+      "skew": 2.8112
+    },
+    "Pixels_Areas": {
+      "mean": 1893.878413,
+      "std": 5168.45956,
+      "min": 2.0,
+      "max": 152655.0,
+      "skew": 14.0838
+    },
+    "X_Perimeter": {
+      "mean": 111.855229,
+      "std": 301.209187,
+      "min": 2.0,
+      "max": 10449.0,
+      "skew": 21.5395
+    },
+    "Y_Perimeter": {
+      "mean": 82.965997,
+      "std": 426.482879,
+      "min": 1.0,
+      "max": 18152.0,
+      "skew": 39.2932
+    },
+    "Sum_of_Luminosity": {
+      "mean": 206312.147862,
+      "std": 512293.587609,
+      "min": 250.0,
+      "max": 11591414.0,
+      "skew": 7.7307
+    },
+    "Minimum_of_Luminosity": {
+      "mean": 84.548686,
+      "std": 32.134276,
+      "min": 0.0,
+      "max": 203.0,
+      "skew": -0.1071
+    },
+    "Maximum_of_Luminosity": {
+      "mean": 130.193715,
+      "std": 18.690992,
+      "min": 37.0,
+      "max": 253.0,
+      "skew": 1.287
+    },
+    "Length_of_Conveyer": {
+      "mean": 1459.160227,
+      "std": 144.577823,
+      "min": 1227.0,
+      "max": 1794.0,
+      "skew": 0.8514
+    },
+    "TypeOfSteel_A300": {
+      "mean": 0.400309,
+      "std": 0.490087,
+      "min": 0.0,
+      "max": 1.0,
+      "skew": 0.4072
+    },
+    "TypeOfSteel_A400": {
+      "mean": 0.599691,
+      "std": 0.490087,
+      "min": 0.0,
+      "max": 1.0,
+      "skew": -0.4072
+    },
+    "Steel_Plate_Thickness": {
+      "mean": 78.737764,
+      "std": 55.086032,
+      "min": 40.0,
+      "max": 300.0,
+      "skew": 2.2069
+    },
+    "Edges_Index": {
+      "mean": 0.331715,
+      "std": 0.299712,
+      "min": 0.0,
+      "max": 0.9952,
+      "skew": 0.6858
+    },
+    "Empty_Index": {
+      "mean": 0.414203,
+      "std": 0.137261,
+      "min": 0.0,
+      "max": 0.9439,
+      "skew": 0.2935
+    },
+    "Square_Index": {
+      "mean": 0.570767,
+      "std": 0.271058,
+      "min": 0.0083,
+      "max": 1.0,
+      "skew": -0.0563
+    },
+    "Outside_X_Index": {
+      "mean": 0.033361,
+      "std": 0.058961,
+      "min": 0.0015,
+      "max": 0.8759,
+      "skew": 5.1818
+    },
+    "Edges_X_Index": {
+      "mean": 0.610529,
+      "std": 0.243277,
+      "min": 0.0144,
+      "max": 1.0,
+      "skew": -0.2351
+    },
+    "Edges_Y_Index": {
+      "mean": 0.813472,
+      "std": 0.234274,
+      "min": 0.0484,
+      "max": 1.0,
+      "skew": -0.9286
+    },
+    "Outside_Global_Index": {
+      "mean": 0.575734,
+      "std": 0.482352,
+      "min": 0.0,
+      "max": 1.0,
+      "skew": -0.3064
+    },
+    "LogOfAreas": {
+      "mean": 2.492388,
+      "std": 0.78893,
+      "min": 0.301,
+      "max": 5.1837,
+      "skew": 0.7483
+    },
+    "Log_X_Index": {
+      "mean": 1.335686,
+      "std": 0.481612,
+      "min": 0.301,
+      "max": 3.0741,
+      "skew": 1.001
+    },
+    "Log_Y_Index": {
+      "mean": 1.403271,
+      "std": 0.454345,
+      "min": 0.0,
+      "max": 4.2587,
+      "skew": 0.4451
+    },
+    "Orientation_Index": {
+      "mean": 0.083288,
+      "std": 0.500868,
+      "min": -0.991,
+      "max": 0.9917,
+      "skew": -0.1534
+    },
+    "Luminosity_Index": {
+      "mean": -0.131305,
+      "std": 0.148767,
+      "min": -0.9989,
+      "max": 0.6421,
+      "skew": 0.6793
+    },
+    "SigmoidOfAreas": {
+      "mean": 0.58542,
+      "std": 0.339452,
+      "min": 0.119,
+      "max": 1.0,
+      "skew": 0.1258
+    }
+  }
+}
