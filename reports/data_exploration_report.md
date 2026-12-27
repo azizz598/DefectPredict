@@ -96,7 +96,7 @@ Figures : `histograms.png`, `boxplots_zscore.png`, `steel_type_by_class.png`
 
 **824 lignes sur 1 941 (42 %)** ont au moins une valeur hors des bornes IQR. La table complète est dans `reports/outliers_iqr.csv`.
 
-**Interprétation, c'est le point clé** : ces valeurs ne sont pas des erreurs de mesure. Elles sont **portées par une classe précise** :
+**Interprétation, c'est le point clé** : ces valeurs ne sont pas, dans leur ensemble, des erreurs de mesure (2 lignes incohérentes font exception, voir `data_quality_report.md`). Elles sont **portées par une classe précise** :
 
 | Variable | Outliers venant de K_Scatch | Total outliers (haut) |
 |---|---:|---:|

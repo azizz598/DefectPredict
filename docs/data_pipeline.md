@@ -131,7 +131,7 @@ pipe.fit(X_train, y_train)
 Un test vérifie que les moyennes du scaler sont celles du **train** et non celles du dataset complet.
 
 ### Tests
-16 tests au total, tous réussis : `tests/test_target.py` (8) et `tests/test_cleaning.py` (8).
+`tests/test_cleaning.py` contient 8 tests.
 
 ---
 
@@ -183,7 +183,7 @@ L'écart maximal de proportion entre train et test est de **0,14 point**.
 - Deux exécutions produisent des fichiers identiques (vérifié par SHA-256).
 
 ### Tests
-`tests/test_split.py` contient 4 tests : tailles et absence de chevauchement, ordre des variables sans la cible, stratification (au plus 1 ligne d'écart par classe), et reproductibilité selon la graine. **20 tests au total, tous réussis.**
+`tests/test_split.py` contient 4 tests : tailles et absence de chevauchement, ordre des variables sans la cible, stratification (au plus 1 ligne d'écart par classe), et reproductibilité selon la graine.
 
 ### Chargement côté ML
 ```python
@@ -260,7 +260,7 @@ Vérifié avec `git add -n .` : aucun fichier de données n'est proposé à Git.
 
 ### Récupérer les données (coéquipiers)
 ```powershell
-git clone <url-github>/DefectPredict.git
+git clone https://github.com/azizz598/DefectPredict.git
 cd DefectPredict
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1

@@ -4,7 +4,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Secrets (token DagsHub) - ne JAMAIS versionner
+# Secrets (tokens, mots de passe) - ne JAMAIS versionner
 .env
 
 # Données : suivies par DVC, pas par Git

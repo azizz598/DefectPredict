@@ -1,6 +1,6 @@
 # Contrat de données – DefectPredict
 
-**Version** : 1.0 (2026-12-27)
+**Version** : 1.0.1 (2026-12-27)
 **Producteur** : Aziz Jlassi (Data & Pipeline)
 **Consommateurs** : Hadil Mansour (ML), Roudaina Mdoukhi (API), Sandra Aifa (monitoring)
 
@@ -81,6 +81,7 @@ Nom exact : **`Fault_Type`**. Texte, 7 valeurs, jamais vide, sensible à la cass
 | Doublons | aucun |
 | Lignes retirées du dataset original | aucune |
 | Lignes communes à train et test | aucune |
+| Luminosité incohérente | 2 lignes `K_Scatch` du train (`row_id` 518 et 591), conservées : voir `reports/data_quality_report.md` |
 | Outliers | conservés (824 lignes concernées, règle IQR × 1,5), car ils caractérisent surtout `K_Scatch` |
 | Standardisation, imputation, encodage de la cible | **non appliqués** : les valeurs sont brutes |
 
@@ -127,3 +128,4 @@ Pour savoir quelles données ont servi à un modèle, noter dans MLflow le hash 
 | Version | Date | Changement |
 |---|---|---|
 | 1.0 | 2026-12-27 | Première version |
+| 1.0.1 | 2026-12-27 | Documentation : 2 lignes à luminosité incohérente signalées. Données inchangées |
