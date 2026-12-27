@@ -31,3 +31,10 @@ def test_variables_identiques_aux_donnees():
     with open("data/processed/X_train.csv", encoding="utf-8") as f:
         columns = f.readline().strip().split(",")
     assert columns == FEATURES
+    
+
+def test_metrics():
+    client.get("/health")
+    response = client.get("/metrics")
+    assert response.status_code == 200
+    assert "defectpredict_api_requests_total" in response.text
