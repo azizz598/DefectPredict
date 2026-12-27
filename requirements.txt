@@ -22,3 +22,7 @@ ipykernel==6.29.5
 nbconvert==7.16.4
 # --- Tests ---
 pytest==8.3.3
+# --- API ---
+fastapi==0.169.1
+httpx==0.29.0
+uvicorn==0.58.0
