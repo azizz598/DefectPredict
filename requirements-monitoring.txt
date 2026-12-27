@@ -1,0 +1,11 @@
+# Dépendances spécifiques à la partie Reliability & Monitoring (Sandra Aifa)
+# Compatible avec l'environnement Python 3.11 d'Aziz (requirements.txt du dépôt)
+evidently>=0.4.30
+prometheus-client>=0.20.0
+pandas==2.2.3
+numpy==1.26.4
+scikit-learn==1.5.2
+fastapi>=0.110.0
+uvicorn>=0.29.0
+requests==2.32.3
+pytest==8.3.3

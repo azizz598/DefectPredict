@@ -1,0 +1,24 @@
+# Configuration Prometheus pour DefectPredict (Sandra Aifa)
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "alerts.yml"
+
+scrape_configs:
+  # Auto-surveillance de Prometheus
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # API FastAPI DefectPredict (en local : mock_api.py ; en intégration : API de Roudaina)
+  - job_name: "defectpredict_api"
+    metrics_path: "/metrics"
+    static_configs:
+      # Utilisez "host.docker.internal:8000" si Prometheus tourne dans Docker
+      # et l'API FastAPI directement sur Windows.
+      - targets: ["host.docker.internal:8000"]
+        labels:
+          service: "defectpredict-api"
+          env: "local"

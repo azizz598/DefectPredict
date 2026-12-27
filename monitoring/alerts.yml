@@ -1,0 +1,70 @@
+# Règles d'alerte Prometheus pour DefectPredict (Sandra Aifa)
+groups:
+  - name: defectpredict_reliability_alerts
+    rules:
+      - alert: DefectPredictAPIDown
+        expr: up{job="defectpredict_api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "API DefectPredict indisponible"
+          description: "Prometheus n'arrive plus à joindre l'API /metrics depuis plus d'une minute (objectif disponibilité >= 99%)."
+
+      - alert: DefectPredictHighLatency
+        expr: histogram_quantile(0.95, sum(rate(defectpredict_prediction_latency_seconds_bucket[5m])) by (le)) > 2
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Temps de prédiction élevé (> 2 s)"
+          description: "Le 95e percentile du temps de prédiction dépasse l'objectif SLA de 2 secondes."
+
+      - alert: DefectPredictHighErrorRate
+        expr: >
+          (sum(rate(defectpredict_prediction_errors_total[5m]))
+          / clamp_min(sum(rate(defectpredict_api_requests_total{endpoint="/predict"}[5m])), 1)) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Taux d'erreur de prédiction élevé (> 5%)"
+          description: "Plus de 5% des requêtes de prédiction échouent sur les 5 dernières minutes."
+
+  - name: defectpredict_ml_quality_alerts
+    rules:
+      - alert: DefectPredictLowRecall
+        expr: defectpredict_model_macro_recall < 0.85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Dégradation du Macro Recall (< 0.85)"
+          description: "La capacité du modèle à détecter les défauts réels passe sous le seuil cible."
+
+      - alert: DefectPredictLowF1Score
+        expr: defectpredict_model_macro_f1 < 0.85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Dégradation du Macro F1-score (< 0.85)"
+          description: "Le compromis précision/rappel se dégrade. Envisager une analyse et un réentraînement."
+
+      - alert: DefectPredictDataDriftWarning
+        expr: defectpredict_data_drift_share >= 0.25
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Data Drift détecté (>= 25% des features)"
+          description: "Une dérive statistique significative est détectée par Evidently AI. Vérifier les données entrantes."
+
+      - alert: DefectPredictDataDriftCritical
+        expr: defectpredict_data_drift_share >= 0.50
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Data Drift critique (>= 50% des features)"
+          description: "Dérive majeure détectée sur les données de production. Lancer la procédure de réentraînement."
