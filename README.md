@@ -58,6 +58,6 @@ Exploration (hors pipeline) : `python src\data\explore.py`
 
 - Rapport d'exploration : [reports/data_exploration_report.md](reports/data_exploration_report.md)
 - Pipeline de données : [docs/data_pipeline.md](docs/data_pipeline.md)
+- Contrat de données (variables, cible, règles de changement) : [docs/data_contract.md](docs/data_contract.md)
 - Paramètres : [params.yaml](params.yaml)
 
-*(Les sections DVC / DagsHub / pipeline seront ajoutées aux étapes suivantes.)*
