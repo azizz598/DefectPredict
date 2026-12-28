@@ -1,0 +1,362 @@
+{
+  "model_name": "XGB_Reg_27_SqrtBalanced",
+  "dataset_version": "dvc:2df48cdc8392",
+  "reference_split": "data/processed/X_train.csv (n=1552)",
+  "target_name": "Fault_Type",
+  "class_order": [
+    "Pastry",
+    "Z_Scratch",
+    "K_Scatch",
+    "Stains",
+    "Dirtiness",
+    "Bumps",
+    "Other_Faults"
+  ],
+  "n_features": 27,
+  "feature_names": [
+    "X_Minimum",
+    "X_Maximum",
+    "Y_Minimum",
+    "Y_Maximum",
+    "Pixels_Areas",
+    "X_Perimeter",
+    "Y_Perimeter",
+    "Sum_of_Luminosity",
+    "Minimum_of_Luminosity",
+    "Maximum_of_Luminosity",
+    "Length_of_Conveyer",
+    "TypeOfSteel_A300",
+    "TypeOfSteel_A400",
+    "Steel_Plate_Thickness",
+    "Edges_Index",
+    "Empty_Index",
+    "Square_Index",
+    "Outside_X_Index",
+    "Edges_X_Index",
+    "Edges_Y_Index",
+    "Outside_Global_Index",
+    "LogOfAreas",
+    "Log_X_Index",
+    "Log_Y_Index",
+    "Orientation_Index",
+    "Luminosity_Index",
+    "SigmoidOfAreas"
+  ],
+  "baseline_metrics_test": {
+    "accuracy": 0.7995,
+    "precision_macro": 0.8296,
+    "precision_weighted": 0.8035,
+    "recall_macro": 0.8251,
+    "recall_weighted": 0.7995,
+    "f1_macro": 0.8266,
+    "f1_weighted": 0.8011,
+    "balanced_accuracy": 0.8251
+  },
+  "baseline_predicted_class_distribution_test": {
+    "Pastry": {
+      "count": 37,
+      "pct": 9.51
+    },
+    "Z_Scratch": {
+      "count": 37,
+      "pct": 9.51
+    },
+    "K_Scatch": {
+      "count": 76,
+      "pct": 19.54
+    },
+    "Stains": {
+      "count": 13,
+      "pct": 3.34
+    },
+    "Dirtiness": {
+      "count": 11,
+      "pct": 2.83
+    },
+    "Bumps": {
+      "count": 80,
+      "pct": 20.57
+    },
+    "Other_Faults": {
+      "count": 135,
+      "pct": 34.7
+    }
+  },
+  "suggested_alert_thresholds": {
+    "accuracy_drop_warning": 0.05,
+    "f1_macro_drop_warning": 0.05,
+    "recall_macro_drop_warning": 0.05
+  },
+  "feature_reference_stats_train": {
+    "X_Minimum": {
+      "dtype": "int64",
+      "mean": 562.050902,
+      "std": 515.217739,
+      "min": 0.0,
+      "q25": 52.75,
+      "median": 405.5,
+      "q75": 1038.75,
+      "max": 1705.0
+    },
+    "X_Maximum": {
+      "dtype": "int64",
+      "mean": 609.569588,
+      "std": 492.280428,
+      "min": 4.0,
+      "q25": 192.75,
+      "median": 445.0,
+      "q75": 1061.5,
+      "max": 1713.0
+    },
+    "Y_Minimum": {
+      "dtype": "int64",
+      "mean": 1662716.643686,
+      "std": 1811260.018524,
+      "min": 6712.0,
+      "q25": 462923.5,
+      "median": 1188619.0,
+      "q75": 2182183.5,
+      "max": 12987661.0
+    },
+    "Y_Maximum": {
+      "dtype": "int64",
+      "mean": 1662761.349871,
+      "std": 1811258.41903,
+      "min": 6724.0,
+      "q25": 462947.25,
+      "median": 1188705.5,
+      "q75": 2182200.25,
+      "max": 12987692.0
+    },
+    "Pixels_Areas": {
+      "dtype": "int64",
+      "mean": 1870.083119,
+      "std": 4007.855796,
+      "min": 2.0,
+      "q25": 85.0,
+      "median": 170.5,
+      "q75": 822.5,
+      "max": 37334.0
+    },
+    "X_Perimeter": {
+      "dtype": "int64",
+      "mean": 107.992912,
+      "std": 192.130035,
+      "min": 2.0,
+      "q25": 15.0,
+      "median": 26.5,
+      "q75": 83.25,
+      "max": 1275.0
+    },
+    "Y_Perimeter": {
+      "dtype": "int64",
+      "mean": 74.538015,
+      "std": 119.202378,
+      "min": 1.0,
+      "q25": 13.0,
+      "median": 25.0,
+      "q75": 80.0,
+      "max": 903.0
+    },
+    "Sum_of_Luminosity": {
+      "dtype": "int64",
+      "mean": 206718.642397,
+      "std": 459112.7242,
+      "min": 250.0,
+      "q25": 9548.75,
+      "median": 19125.0,
+      "q75": 83647.25,
+      "max": 3918209.0
+    },
+    "Minimum_of_Luminosity": {
+      "dtype": "int64",
+      "mean": 84.506443,
+      "std": 32.456487,
+      "min": 0.0,
+      "q25": 62.0,
+      "median": 90.0,
+      "q75": 106.0,
+      "max": 203.0
+    },
+    "Maximum_of_Luminosity": {
+      "dtype": "int64",
+      "mean": 130.195232,
+      "std": 18.979779,
+      "min": 37.0,
+      "q25": 124.0,
+      "median": 127.0,
+      "q75": 140.0,
+      "max": 253.0
+    },
+    "Length_of_Conveyer": {
+      "dtype": "int64",
+      "mean": 1457.93299,
+      "std": 143.966499,
+      "min": 1227.0,
+      "q25": 1358.0,
+      "median": 1364.0,
+      "q75": 1650.0,
+      "max": 1794.0
+    },
+    "TypeOfSteel_A300": {
+      "dtype": "int64",
+      "mean": 0.400129,
+      "std": 0.490082,
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 1.0,
+      "max": 1.0
+    },
+    "TypeOfSteel_A400": {
+      "dtype": "int64",
+      "mean": 0.599871,
+      "std": 0.490082,
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 1.0,
+      "q75": 1.0,
+      "max": 1.0
+    },
+    "Steel_Plate_Thickness": {
+      "dtype": "int64",
+      "mean": 77.880799,
+      "std": 54.587976,
+      "min": 40.0,
+      "q25": 40.0,
+      "median": 69.0,
+      "q75": 80.0,
+      "max": 300.0
+    },
+    "Edges_Index": {
+      "dtype": "float64",
+      "mean": 0.334811,
+      "std": 0.299927,
+      "min": 0.0,
+      "q25": 0.0604,
+      "median": 0.23225,
+      "q75": 0.584625,
+      "max": 0.9952
+    },
+    "Empty_Index": {
+      "dtype": "float64",
+      "mean": 0.414265,
+      "std": 0.136398,
+      "min": 0.0,
+      "q25": 0.320375,
+      "median": 0.41385,
+      "q75": 0.501975,
+      "max": 0.9275
+    },
+    "Square_Index": {
+      "dtype": "float64",
+      "mean": 0.571894,
+      "std": 0.269691,
+      "min": 0.009,
+      "q25": 0.3636,
+      "median": 0.5594,
+      "q75": 0.8182,
+      "max": 1.0
+    },
+    "Outside_X_Index": {
+      "dtype": "float64",
+      "mean": 0.033828,
+      "std": 0.060047,
+      "min": 0.0015,
+      "q25": 0.0066,
+      "median": 0.01,
+      "q75": 0.0236,
+      "max": 0.8759
+    },
+    "Edges_X_Index": {
+      "dtype": "float64",
+      "mean": 0.612118,
+      "std": 0.242489,
+      "min": 0.0645,
+      "q25": 0.4118,
+      "median": 0.6364,
+      "q75": 0.8,
+      "max": 1.0
+    },
+    "Edges_Y_Index": {
+      "dtype": "float64",
+      "mean": 0.812048,
+      "std": 0.235605,
+      "min": 0.0484,
+      "q25": 0.5882,
+      "median": 0.9469,
+      "q75": 1.0,
+      "max": 1.0
+    },
+    "Outside_Global_Index": {
+      "dtype": "float64",
+      "mean": 0.579253,
+      "std": 0.482279,
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 1.0,
+      "q75": 1.0,
+      "max": 1.0
+    },
+    "LogOfAreas": {
+      "dtype": "float64",
+      "mean": 2.4926,
+      "std": 0.792581,
+      "min": 0.301,
+      "q25": 1.9294,
+      "median": 2.2317,
+      "q75": 2.91515,
+      "max": 4.5721
+    },
+    "Log_X_Index": {
+      "dtype": "float64",
+      "mean": 1.337023,
+      "std": 0.485838,
+      "min": 0.301,
+      "q25": 1.0,
+      "median": 1.1761,
+      "q75": 1.52175,
+      "max": 3.0741
+    },
+    "Log_Y_Index": {
+      "dtype": "float64",
+      "mean": 1.40177,
+      "std": 0.449739,
+      "min": 0.0,
+      "q25": 1.0792,
+      "median": 1.3222,
+      "q75": 1.7243,
+      "max": 2.776
+    },
+    "Orientation_Index": {
+      "dtype": "float64",
+      "mean": 0.081951,
+      "std": 0.499406,
+      "min": -0.991,
+      "q25": -0.3333,
+      "median": 0.09965,
+      "q75": 0.5,
+      "max": 0.9607
+    },
+    "Luminosity_Index": {
+      "dtype": "float64",
+      "mean": -0.13086,
+      "std": 0.151969,
+      "min": -0.9989,
+      "q25": -0.193825,
+      "median": -0.1333,
+      "q75": -0.065175,
+      "max": 0.6421
+    },
+    "SigmoidOfAreas": {
+      "dtype": "float64",
+      "mean": 0.58411,
+      "std": 0.338067,
+      "min": 0.119,
+      "q25": 0.2482,
+      "median": 0.5063,
+      "q75": 0.9998,
+      "max": 1.0
+    }
+  }
+}

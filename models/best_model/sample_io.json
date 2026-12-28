@@ -1,0 +1,46 @@
+{
+  "description": "Exemple reel d'entree/sortie (ligne 0 de X_test) pour tester /predict.",
+  "input_features": {
+    "X_Minimum": 833,
+    "X_Maximum": 856,
+    "Y_Minimum": 937709,
+    "Y_Maximum": 937842,
+    "Pixels_Areas": 1058,
+    "X_Perimeter": 142,
+    "Y_Perimeter": 151,
+    "Sum_of_Luminosity": 132331,
+    "Minimum_of_Luminosity": 112,
+    "Maximum_of_Luminosity": 143,
+    "Length_of_Conveyer": 1396,
+    "TypeOfSteel_A300": 0,
+    "TypeOfSteel_A400": 1,
+    "Steel_Plate_Thickness": 220,
+    "Edges_Index": 0.7736,
+    "Empty_Index": 0.6541,
+    "Square_Index": 0.1729,
+    "Outside_X_Index": 0.0165,
+    "Edges_X_Index": 0.162,
+    "Edges_Y_Index": 0.8808,
+    "Outside_Global_Index": 1.0,
+    "LogOfAreas": 3.0245,
+    "Log_X_Index": 1.3617,
+    "Log_Y_Index": 2.1239,
+    "Orientation_Index": 0.8271,
+    "Luminosity_Index": -0.0228,
+    "SigmoidOfAreas": 1.0
+  },
+  "expected_model_output": {
+    "predicted_index": 6,
+    "predicted_label": "Other_Faults",
+    "probabilities": {
+      "Pastry": 0.019864,
+      "Z_Scratch": 0.015033,
+      "K_Scatch": 0.001371,
+      "Stains": 0.000603,
+      "Dirtiness": 0.002784,
+      "Bumps": 0.007428,
+      "Other_Faults": 0.952917
+    }
+  },
+  "ground_truth_for_smoke_test": "Other_Faults"
+}
