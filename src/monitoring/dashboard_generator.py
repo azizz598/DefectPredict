@@ -380,108 +380,117 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   .container { max-width: 1360px; margin: 0 auto; }
 
-  /* Header — unified glowing midnight-navy card */
+  /* Header — clean identity & system health card */
   .header {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-    padding: 26px 32px;
-    border-radius: 22px;
+    padding: 24px 28px 22px;
+    border-radius: 20px;
     margin-bottom: 22px;
-    background: linear-gradient(145deg, #0b1e5b 0%, #061038 56%, #020617 100%);
-    border: 1px solid rgba(79, 124, 255, 0.45);
-    box-shadow:
-      0 0 34px rgba(59, 130, 246, 0.30),
-      inset 0 1px 0 rgba(147, 197, 253, 0.24);
+    background: linear-gradient(145deg, #0b1b3a 0%, #071226 100%);
+    border: 1px solid rgba(96, 165, 250, 0.22);
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
   }
   [data-theme="light"] .header {
-    background: linear-gradient(145deg, #102a7a 0%, #091747 100%);
-    border-color: rgba(59, 130, 246, 0.55);
-    box-shadow: 0 14px 34px rgba(37, 99, 235, 0.28);
+    background: linear-gradient(145deg, #0f254f 0%, #08152e 100%);
+    border-color: rgba(59, 130, 246, 0.35);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.20);
   }
-  @media (max-width: 820px) { .header { flex-wrap: wrap; } }
-  .header-left {
+  .header-top {
     display: flex;
     align-items: center;
-    gap: 20px;
-    flex: 1;
-    min-width: 0;
+    gap: 18px;
   }
-  .profile-avatar {
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
+  .monogram-badge {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #5b8cff;
-    filter: drop-shadow(0 0 14px rgba(91, 140, 255, 0.55));
-  }
-  .header-text { min-width: 0; }
-  .brand-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11.5px;
+    font-size: 22px;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #7da2ff;
-    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+    color: #c7dcff;
+    background: linear-gradient(145deg, #1d3c7a, #142b5c);
+    border: 1.5px solid #4d7ee6;
+    box-shadow: 0 0 18px rgba(77, 126, 230, 0.22);
   }
-  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: #5b8cff; box-shadow: 0 0 10px #5b8cff; }
-  h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: #f8fafc; }
-  .subtitle { color: #9db4f0; font-size: 13.5px; margin-top: 6px; }
-  .header-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-  @media (max-width: 820px) { .header-right { align-items: flex-start; } }
-  .owner-line {
-    font-size: 13px;
+  .header-identity { min-width: 0; }
+  .header-identity h1 {
+    font-size: 24px;
     font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
     color: #f8fafc;
-    text-align: right;
   }
-  .owner-line span {
-    display: block;
+  .header-role {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #60a5fa;
+  }
+  .header-platform {
+    margin-top: 2px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+  .header-divider {
+    height: 1px;
+    background: rgba(148, 163, 184, 0.18);
+    margin: 18px 0 14px;
+  }
+  .health-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .health-label {
     font-size: 11.5px;
     font-weight: 600;
-    color: #7da2ff;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
   }
   .status-pill {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+    background: transparent;
+    border: none;
+    padding: 0;
   }
   .status-pill::before {
     content: "";
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: currentColor;
     box-shadow: 0 0 8px currentColor;
   }
-  .status-OK { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.55); }
-  .status-WARNING { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.55); }
-  .status-CRITICAL { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.6); }
-  .profile-accent-bar {
-    width: 140px;
-    height: 6px;
+  .status-OK { color: #34d399; }
+  .status-WARNING { color: #fbbf24; }
+  .status-CRITICAL { color: #f87171; }
+  .health-track {
+    width: 100%;
+    height: 5px;
     border-radius: 999px;
-    background: linear-gradient(90deg, #4f7cff, rgba(79, 124, 255, 0.18));
+    background: rgba(148, 163, 184, 0.18);
+    overflow: hidden;
+  }
+  .health-fill {
+    height: 100%;
+    width: 72%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4f7cff, #60a5fa);
+    transition: width 0.4s ease;
   }
 
   /* Controls & utility bar */
@@ -809,25 +818,20 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
 
 <div class="container">
   <header class="header">
-    <div class="header-left">
-      <div class="profile-avatar" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="60" height="60" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="4.5" />
-          <circle cx="32" cy="24" r="10.5" fill="currentColor" />
-          <path d="M13 51.5C16.8 43.2 23.8 39 32 39C40.2 39 47.2 43.2 51 51.5" fill="currentColor" />
-        </svg>
-      </div>
-      <div class="header-text">
-        <div class="brand-tag"><span class="brand-dot"></span> DefectPredict • MLOps Reliability & Monitoring v2.1</div>
-        <h1>Tableau de bord de surveillance & Data Drift</h1>
-        <p class="subtitle">Détection continue de la dérive des données et suivi de fiabilité du contrôle qualité.</p>
+    <div class="header-top">
+      <div class="monogram-badge" aria-hidden="true">SA</div>
+      <div class="header-identity">
+        <h1>Sandra Aifa</h1>
+        <div class="header-role">Reliability &amp; Monitoring Lead</div>
+        <div class="header-platform">DefectPredict · MLOps Platform</div>
       </div>
     </div>
-    <div class="header-right">
-      <div class="owner-line">Sandra Aifa<span>Reliability & Monitoring Lead</span></div>
+    <div class="header-divider"></div>
+    <div class="health-row">
+      <span class="health-label">System Health</span>
       <span class="status-pill" id="overall-status-pill">...</span>
-      <span class="profile-accent-bar"></span>
     </div>
+    <div class="health-track"><div class="health-fill" id="health-fill"></div></div>
   </header>
 
   <div class="controls-bar">
@@ -862,11 +866,10 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
   <section class="grid-2">
     <div class="card">
       <div class="card-title">
-        <span>Alertes actives & recommandation</span>
+        <span>Alertes actives</span>
         <span class="meta" id="alerts-count-meta"></span>
       </div>
       <div class="alert-list" id="alert-list"></div>
-      <div class="action-box" id="action-box"></div>
     </div>
     <div class="card">
       <div class="card-title">
@@ -1140,7 +1143,11 @@ function renderAlerts(sc) {
   const al = sc.alerts || { overall_status: "OK", alerts: [], recommended_action: "" };
   const pill = document.getElementById("overall-status-pill");
   pill.className = `status-pill status-${al.overall_status}`;
-  pill.textContent = `Statut : ${al.overall_status}`;
+  pill.textContent = al.overall_status;
+  const hf = document.getElementById("health-fill");
+  if (hf) {
+    hf.style.width = al.overall_status === "OK" ? "98%" : (al.overall_status === "WARNING" ? "72%" : "58%");
+  }
   document.getElementById("alerts-count-meta").textContent = `${(al.alerts || []).length} alerte(s)`;
 
   const listEl = document.getElementById("alert-list");
@@ -1154,7 +1161,6 @@ function renderAlerts(sc) {
       </div>
     `).join("");
   }
-  document.getElementById("action-box").innerHTML = `<strong>Action recommandée :</strong> ${al.recommended_action || "—"}`;
 }
 
 function renderClasses() {
