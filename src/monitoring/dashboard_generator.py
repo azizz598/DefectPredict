@@ -383,17 +383,19 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
   /* Header */
   .header {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    padding: 22px 26px;
+    gap: 24px;
+    padding: 24px 28px;
     background: var(--header-bg);
     border: 1px solid var(--border);
-    border-radius: 18px;
-    margin-bottom: 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
     box-shadow: var(--shadow);
   }
+  @media (max-width: 820px) { .header { flex-wrap: wrap; } }
+  .header-left { flex: 1; min-width: 0; }
   .brand-tag {
     display: inline-flex;
     align-items: center;
@@ -403,32 +405,95 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--primary);
-    margin-bottom: 5px;
+    margin-bottom: 8px;
   }
   .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
-  h1 { font-size: 25px; font-weight: 700; letter-spacing: -0.02em; }
-  .subtitle { color: var(--muted); font-size: 13px; margin-top: 3px; }
-  .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .owner-pill {
-    padding: 6px 13px;
-    border-radius: 999px;
+  h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .subtitle { color: var(--muted); font-size: 13.5px; margin-top: 7px; }
+
+  /* Glowing navy profile card (style inspired by reference mockup) */
+  .profile-card {
+    flex-shrink: 0;
+    min-width: 245px;
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #0b1e5b 0%, #061038 58%, #020617 100%);
+    border: 1px solid rgba(79, 124, 255, 0.42);
+    box-shadow:
+      0 0 26px rgba(59, 130, 246, 0.28),
+      inset 0 1px 0 rgba(147, 197, 253, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  [data-theme="light"] .profile-card {
+    background: linear-gradient(145deg, #102a7a 0%, #091747 100%);
+    box-shadow: 0 10px 28px rgba(37, 99, 235, 0.25);
+  }
+  .profile-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .profile-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5b8cff;
+    filter: drop-shadow(0 0 10px rgba(91, 140, 255, 0.45));
+  }
+  .profile-info { display: flex; flex-direction: column; gap: 2px; }
+  .profile-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .profile-role {
     font-size: 12px;
     font-weight: 600;
-    background: rgba(99, 102, 241, 0.14);
-    border: 1px solid rgba(99, 102, 241, 0.35);
-    color: var(--indigo);
+    color: #7da2ff;
+    line-height: 1.25;
+  }
+  .profile-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
   .status-pill {
-    padding: 6px 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
-  .status-OK { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok); }
-  .status-WARNING { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn); }
-  .status-CRITICAL { background: var(--crit-bg); color: var(--crit-text); border: 1px solid var(--crit); }
+  .status-pill::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+  }
+  .status-OK { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.55); }
+  .status-WARNING { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.55); }
+  .status-CRITICAL { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.6); }
+  .profile-accent-bar {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4f7cff, rgba(79, 124, 255, 0.2));
+  }
 
   /* Controls & utility bar */
   .controls-bar {
@@ -755,14 +820,29 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
 
 <div class="container">
   <header class="header">
-    <div>
-      <div class="brand-tag"><span class="brand-dot"></span> DefectPredict • MLOps Reliability & Monitoring v2.0</div>
+    <div class="header-left">
+      <div class="brand-tag"><span class="brand-dot"></span> DefectPredict • MLOps Reliability & Monitoring v2.1</div>
       <h1>Tableau de bord de surveillance & Data Drift</h1>
-      <p class="subtitle" id="header-meta"></p>
+      <p class="subtitle">Détection continue de la dérive des données et suivi de fiabilité du contrôle qualité.</p>
     </div>
-    <div class="header-right">
-      <span class="owner-pill">Sandra Aifa — Monitoring Lead</span>
-      <span class="status-pill" id="overall-status-pill">...</span>
+    <div class="profile-card" aria-label="Responsable du monitoring">
+      <div class="profile-top">
+        <div class="profile-avatar">
+          <svg viewBox="0 0 64 64" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="4.5" />
+            <circle cx="32" cy="24" r="10.5" fill="currentColor" />
+            <path d="M13 51.5C16.8 43.2 23.8 39 32 39C40.2 39 47.2 43.2 51 51.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="profile-info">
+          <span class="profile-name">Sandra Aifa</span>
+          <span class="profile-role">Reliability & Monitoring Lead</span>
+        </div>
+      </div>
+      <div class="profile-bottom">
+        <span class="status-pill" id="overall-status-pill">...</span>
+        <span class="profile-accent-bar"></span>
+      </div>
     </div>
   </header>
 
@@ -859,7 +939,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
   </section>
 
   <p class="footer">
-    DefectPredict — Généré par <code>src/monitoring/dashboard_generator.py</code> v2.0 • 100 % hors-ligne • Compatible Evidently AI, Prometheus & Grafana
+    DefectPredict — Généré par <code>src/monitoring/dashboard_generator.py</code> v2.1 • Modèle : <code id="footer-model"></code> • 100 % hors-ligne
   </p>
 </div>
 
@@ -1220,8 +1300,9 @@ document.addEventListener("keydown", e => {
 // --- Render all ---
 function renderAll() {
   const sc = DATA.scenarios[currentScenarioKey];
-  document.getElementById("header-meta").textContent = `${DATA.mode_label} • Modèle : ${DATA.model_name} (${DATA.dataset_version}) • Généré le ${DATA.generated_at} • Lot courant : ${sc.rows} lignes`;
   document.getElementById("scenario-subtitle").textContent = sc.subtitle;
+  const fm = document.getElementById("footer-model");
+  if (fm) fm.textContent = `${DATA.model_name} (${DATA.dataset_version})`;
   document.getElementById("raw-evidently-link").setAttribute("href", sc.raw_report_link);
   renderKpis(sc);
   renderTrendChart(sc);
