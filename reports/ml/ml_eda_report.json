@@ -1,0 +1,155 @@
+{
+  "train_shape": [
+    1552,
+    27
+  ],
+  "test_shape": [
+    389,
+    27
+  ],
+  "same_columns_order": true,
+  "same_dtypes": true,
+  "nan_train": 0,
+  "nan_test": 0,
+  "inf_train": 0,
+  "inf_test": 0,
+  "constant_cols_train": [],
+  "imbalance_ratio_train": 12.23,
+  "n_high_corr_pairs_ge_085": 15,
+  "high_corr_pairs": [
+    {
+      "feature_1": "X_Minimum",
+      "feature_2": "X_Maximum",
+      "pearson_r": 0.9875,
+      "abs_r": 0.9875
+    },
+    {
+      "feature_1": "Y_Minimum",
+      "feature_2": "Y_Maximum",
+      "pearson_r": 1.0,
+      "abs_r": 1.0
+    },
+    {
+      "feature_1": "Pixels_Areas",
+      "feature_2": "X_Perimeter",
+      "pearson_r": 0.9603,
+      "abs_r": 0.9603
+    },
+    {
+      "feature_1": "Pixels_Areas",
+      "feature_2": "Y_Perimeter",
+      "pearson_r": 0.9334,
+      "abs_r": 0.9334
+    },
+    {
+      "feature_1": "Pixels_Areas",
+      "feature_2": "Sum_of_Luminosity",
+      "pearson_r": 0.9966,
+      "abs_r": 0.9966
+    },
+    {
+      "feature_1": "X_Perimeter",
+      "feature_2": "Y_Perimeter",
+      "pearson_r": 0.9523,
+      "abs_r": 0.9523
+    },
+    {
+      "feature_1": "X_Perimeter",
+      "feature_2": "Sum_of_Luminosity",
+      "pearson_r": 0.9613,
+      "abs_r": 0.9613
+    },
+    {
+      "feature_1": "Y_Perimeter",
+      "feature_2": "Sum_of_Luminosity",
+      "pearson_r": 0.935,
+      "abs_r": 0.935
+    },
+    {
+      "feature_1": "Maximum_of_Luminosity",
+      "feature_2": "Luminosity_Index",
+      "pearson_r": 0.8779,
+      "abs_r": 0.8779
+    },
+    {
+      "feature_1": "TypeOfSteel_A300",
+      "feature_2": "TypeOfSteel_A400",
+      "pearson_r": -1.0,
+      "abs_r": 1.0
+    },
+    {
+      "feature_1": "Edges_Y_Index",
+      "feature_2": "Log_X_Index",
+      "pearson_r": -0.8583,
+      "abs_r": 0.8583
+    },
+    {
+      "feature_1": "Outside_Global_Index",
+      "feature_2": "Orientation_Index",
+      "pearson_r": 0.8623,
+      "abs_r": 0.8623
+    },
+    {
+      "feature_1": "LogOfAreas",
+      "feature_2": "Log_X_Index",
+      "pearson_r": 0.8909,
+      "abs_r": 0.8909
+    },
+    {
+      "feature_1": "LogOfAreas",
+      "feature_2": "Log_Y_Index",
+      "pearson_r": 0.8837,
+      "abs_r": 0.8837
+    },
+    {
+      "feature_1": "LogOfAreas",
+      "feature_2": "SigmoidOfAreas",
+      "pearson_r": 0.8792,
+      "abs_r": 0.8792
+    }
+  ],
+  "log_features_in_params": [
+    "Pixels_Areas",
+    "X_Perimeter",
+    "Y_Perimeter",
+    "Sum_of_Luminosity"
+  ],
+  "features": [
+    "X_Minimum",
+    "X_Maximum",
+    "Y_Minimum",
+    "Y_Maximum",
+    "Pixels_Areas",
+    "X_Perimeter",
+    "Y_Perimeter",
+    "Sum_of_Luminosity",
+    "Minimum_of_Luminosity",
+    "Maximum_of_Luminosity",
+    "Length_of_Conveyer",
+    "TypeOfSteel_A300",
+    "TypeOfSteel_A400",
+    "Steel_Plate_Thickness",
+    "Edges_Index",
+    "Empty_Index",
+    "Square_Index",
+    "Outside_X_Index",
+    "Edges_X_Index",
+    "Edges_Y_Index",
+    "Outside_Global_Index",
+    "LogOfAreas",
+    "Log_X_Index",
+    "Log_Y_Index",
+    "Orientation_Index",
+    "Luminosity_Index",
+    "SigmoidOfAreas"
+  ],
+  "class_order": [
+    "Pastry",
+    "Z_Scratch",
+    "K_Scatch",
+    "Stains",
+    "Dirtiness",
+    "Bumps",
+    "Other_Faults"
+  ]
+}

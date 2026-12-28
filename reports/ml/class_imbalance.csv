@@ -1,0 +1,8 @@
+class,train_count,train_pct,balanced_weight,test_count
+Pastry,126,8.12,1.76,32
+Z_Scratch,152,9.79,1.459,38
+K_Scatch,313,20.17,0.708,78
+Stains,58,3.74,3.823,14
+Dirtiness,44,2.84,5.039,11
+Bumps,321,20.68,0.691,81
+Other_Faults,538,34.66,0.412,135
