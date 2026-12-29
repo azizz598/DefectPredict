@@ -563,7 +563,20 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     transition: transform 0.2s, border-color 0.2s;
   }
   .kpi-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  .kpi-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .src-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .src-real { background: rgba(56, 189, 248, 0.16); color: var(--primary); }
+  .src-ref { background: rgba(129, 140, 248, 0.16); color: var(--indigo); }
+  .src-sim { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
   .kpi-value { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; }
   .kpi-target { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
   .bar-track {
@@ -1043,20 +1056,26 @@ function renderKpis(sc) {
   const t = DATA.thresholds || { accuracy_warning: 0.7495, accuracy_critical: 0.6995, recall_warning: 0.7751, recall_critical: 0.7251, f1_warning: 0.7766, f1_critical: 0.7266 };
   const srcNote = k.metrics_source || "";
 
+  const isSimScenario = currentScenarioKey === "simulated";
+  const mlBadge = isSimScenario ? { text: "SIMULÉ", cls: "src-sim" } : { text: "RÉF. ML", cls: "src-ref" };
+
   const cards = [
-    { label: "Data Drift global", value: `${driftPct.toFixed(1)}%`, target: `${d.drifted_columns_count || 0} / ${d.total_columns || 27} colonnes (seuil < 25%)`, pct: Math.min(100, driftPct), color: colorForThreshold(driftPct, 25, 50, false) },
-    { label: "Contrat schéma", value: `${q.status}`, target: `${q.violated_rules_count || 0} violation(s) / ${q.total_rules || 47} règles`, pct: q.status === "OK" ? 100 : 35, color: qColor },
-    { label: "Accuracy modèle", value: `${(k.accuracy * 100).toFixed(1)}%`, target: `Seuil ≥ ${(t.accuracy_warning * 100).toFixed(1)}% · ${srcNote}`, pct: k.accuracy * 100, color: colorForThreshold(k.accuracy, t.accuracy_warning, t.accuracy_critical, true) },
-    { label: "Macro Recall (prioritaire)", value: `${(k.macro_recall * 100).toFixed(1)}%`, target: `Seuil ≥ ${(t.recall_warning * 100).toFixed(1)}% · ${srcNote}`, pct: k.macro_recall * 100, color: colorForThreshold(k.macro_recall, t.recall_warning, t.recall_critical, true) },
-    { label: "Macro F1-score", value: `${(k.macro_f1 * 100).toFixed(1)}%`, target: `Seuil ≥ ${(t.f1_warning * 100).toFixed(1)}% · ${srcNote}`, pct: k.macro_f1 * 100, color: colorForThreshold(k.macro_f1, t.f1_warning, t.f1_critical, true) },
-    { label: "Latence API (p95)", value: `${k.latency_p95.toFixed(2)} s`, target: "Objectif SLA ≤ 2.0 s", pct: Math.min(100, (k.latency_p95 / 2.0) * 100), color: colorForThreshold(k.latency_p95, 1.5, 2.0, false) },
-    { label: "Taux d'erreur API", value: `${k.error_rate.toFixed(1)}%`, target: "Objectif < 2% (critique > 5%)", pct: Math.min(100, (k.error_rate / 5.0) * 100), color: colorForThreshold(k.error_rate, 2.0, 5.0, false) },
-    { label: "Disponibilité API", value: `${k.availability.toFixed(1)}%`, target: "Objectif SLA ≥ 99%", pct: k.availability, color: colorForThreshold(k.availability, 99.0, 97.0, true) },
+    { label: "Data Drift global", badge: { text: "CALCULÉ", cls: "src-real" }, value: `${driftPct.toFixed(1)}%`, target: `${d.drifted_columns_count || 0} / ${d.total_columns || 27} colonnes (seuil < 25%)`, pct: Math.min(100, driftPct), color: colorForThreshold(driftPct, 25, 50, false) },
+    { label: "Contrat schéma", badge: { text: "CALCULÉ", cls: "src-real" }, value: `${q.status}`, target: `${q.violated_rules_count || 0} violation(s) / ${q.total_rules || 47} règles`, pct: q.status === "OK" ? 100 : 35, color: qColor },
+    { label: "Accuracy modèle", badge: mlBadge, value: `${(k.accuracy * 100).toFixed(1)}%`, target: `Seuil ≥ ${(t.accuracy_warning * 100).toFixed(1)}% · ${srcNote}`, pct: k.accuracy * 100, color: colorForThreshold(k.accuracy, t.accuracy_warning, t.accuracy_critical, true) },
+    { label: "Macro Recall (prioritaire)", badge: mlBadge, value: `${(k.macro_recall * 100).toFixed(1)}%`, target: `Seuil ≥ ${(t.recall_warning * 100).toFixed(1)}% · ${srcNote}`, pct: k.macro_recall * 100, color: colorForThreshold(k.macro_recall, t.recall_warning, t.recall_critical, true) },
+    { label: "Macro F1-score", badge: mlBadge, value: `${(k.macro_f1 * 100).toFixed(1)}%`, target: `Seuil ≥ ${(t.f1_warning * 100).toFixed(1)}% · ${srcNote}`, pct: k.macro_f1 * 100, color: colorForThreshold(k.macro_f1, t.f1_warning, t.f1_critical, true) },
+    { label: "Latence API (p95)", badge: { text: "SIMULÉ", cls: "src-sim" }, value: `${k.latency_p95.toFixed(2)} s`, target: "SLA ≤ 2.0 s · démo (réel via /metrics)", pct: Math.min(100, (k.latency_p95 / 2.0) * 100), color: colorForThreshold(k.latency_p95, 1.5, 2.0, false) },
+    { label: "Taux d'erreur API", badge: { text: "SIMULÉ", cls: "src-sim" }, value: `${k.error_rate.toFixed(1)}%`, target: "Objectif < 2% · démo (réel via /metrics)", pct: Math.min(100, (k.error_rate / 5.0) * 100), color: colorForThreshold(k.error_rate, 2.0, 5.0, false) },
+    { label: "Disponibilité API", badge: { text: "SIMULÉ", cls: "src-sim" }, value: `${k.availability.toFixed(1)}%`, target: "SLA ≥ 99% · démo (réel via /metrics)", pct: k.availability, color: colorForThreshold(k.availability, 99.0, 97.0, true) },
   ];
 
   document.getElementById("kpi-grid").innerHTML = cards.map(c => `
     <div class="kpi-card">
-      <div class="kpi-label">${c.label}</div>
+      <div class="kpi-head">
+        <span class="kpi-label">${c.label}</span>
+        <span class="src-badge ${c.badge.cls}">${c.badge.text}</span>
+      </div>
       <div class="kpi-value" style="color:${c.color}">${c.value}</div>
       <div class="kpi-target">${c.target}</div>
       <div class="bar-track"><div class="bar-fill" style="width:${c.pct.toFixed(1)}%; background:${c.color}"></div></div>
