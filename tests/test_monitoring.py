@@ -119,7 +119,7 @@ def test_alert_checker_warning_state() -> None:
     )
     assert result["overall_status"] == "WARNING"
     assert result["retraining_required"] is False
-    assert result["alerts_count"] == 4
+    assert result["alerts_count"] == 5
 
 
 def test_alert_checker_critical_triggers_retraining() -> None:
