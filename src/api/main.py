@@ -1,8 +1,23 @@
+from pathlib import Path
+
+import joblib
+import pandas as pd
 from fastapi import FastAPI, HTTPException, Request, Response
 
-from src.api.schemas import PlateFeatures
-from src.monitoring.metrics import export_metrics, record_api_request
+from src.api.schemas import FEATURES, PlateFeatures
+from src.monitoring.metrics import (
+    PredictionTimer,
+    export_metrics,
+    record_api_request,
+    record_error,
+    record_prediction,
+)
 
+CLASSES = ["Pastry", "Z_Scratch", "K_Scatch", "Stains", "Dirtiness", "Bumps", "Other_Faults"]
+MODEL_VERSION = "XGB_Reg_27_SqrtBalanced"
+MODEL_PATH = Path(__file__).resolve().parents[2] / "models" / "best_model" / "model.joblib"
+
+model = joblib.load(MODEL_PATH)
 app = FastAPI(title="DefectPredict API")
 
 
@@ -21,7 +36,21 @@ def health():
 
 @app.post("/predict")
 def predict(plate: PlateFeatures):
-    raise HTTPException(status_code=503, detail="Modèle non disponible")
+    try:
+        with PredictionTimer() as timer:
+            data = pd.DataFrame([plate.model_dump()], columns=FEATURES)
+            probabilities = model.predict_proba(data)[0]
+            index = int(probabilities.argmax())
+    except Exception:
+        record_error()
+        raise HTTPException(status_code=500, detail="Erreur pendant la prédiction")
+
+    record_prediction(CLASSES[index], timer.elapsed, MODEL_VERSION)
+    return {
+        "predicted_index": index,
+        "predicted_label": CLASSES[index],
+        "probabilities": {name: float(p) for name, p in zip(CLASSES, probabilities)},
+    }
 
 
 @app.get("/metrics")
